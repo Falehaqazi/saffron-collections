@@ -1,0 +1,16 @@
+Customer Code,Customer,Invoice No,Source,Date,Credit Days,Due Date,Invoice Amount,Received,CN Applied,TDS,Discount,Open,Days Past Due,Bucket,Notes
+C10,Ganesh Wholesale,INV-1035,Tally,2026-11-09,30.0,2026-12-09,53760.0,0.0,0.0,0.0,0.0,53760.0,-9,Not yet due,
+C04,Godavari Agencies,INV-1018,Tally,2026-10-12,30.0,2026-11-11,84000.0,82320.0,0.0,0.0,0.0,1680.0,19,1-30 days overdue,
+C11,Kaveri Mart LLP,INV-1041,Tally,2026-11-20,45.0,2027-01-04,67200.0,0.0,0.0,0.0,0.0,67200.0,-35,Not yet due,
+C03,Metro FreshMart Retail Pvt Ltd,INV-0995,Tally,2026-08-12,60.0,2026-10-11,525000.0,420000.0,0.0,0.0,0.0,105000.0,50,31-60 days overdue,"CN-0042 (Rs 105,000) not approved, so not deducted. "
+C03,Metro FreshMart Retail Pvt Ltd,INV-1002,Tally,2026-08-28,60.0,2026-10-27,315000.0,0.0,0.0,0.0,0.0,315000.0,34,31-60 days overdue,
+C03,Metro FreshMart Retail Pvt Ltd,INV-1031,Tally,2026-11-02,60.0,2027-01-01,472500.0,0.0,0.0,0.0,0.0,472500.0,-32,Not yet due,
+C05,Nandi Foods Distribution,INV-1027,Tally,2026-10-22,45.0,2026-12-06,63000.0,0.0,0.0,0.0,0.0,63000.0,-6,Not yet due,Exact duplicate row in the sales register. Counted once. 
+C05,Nandi Foods Distribution,INV-1043,Tally,2026-11-23,45.0,2027-01-07,84000.0,0.0,0.0,0.0,0.0,84000.0,-38,Not yet due,
+C14,Om Sai Supermarkets,INV-1045,Tally,2026-11-25,30.0,2026-12-25,15750.0,0.0,0.0,0.0,0.0,15750.0,-25,Not yet due,
+C06,Patil & Sons,INV-1030,Tally,2026-10-28,30.0,2026-11-27,31500.0,0.0,3150.0,0.0,0.0,28350.0,3,1-30 days overdue,CN-0043 approved (Rate difference). 
+C01,Shree Balaji Traders,INV-1029,Tally,2026-10-26,30.0,2026-11-25,52500.0,0.0,0.0,0.0,0.0,52500.0,5,1-30 days overdue,
+C01,Shree Balaji Traders,INV-1046,Tally,2026-11-26,30.0,2026-12-26,34650.0,0.0,0.0,0.0,0.0,34650.0,-26,Not yet due,
+C09,Vidarbha Trading Co,INV-1011,Tally,2026-09-25,30.0,2026-10-25,23100.0,0.0,0.0,0.0,0.0,23100.0,36,31-60 days overdue,
+C09,Vidarbha Trading Co,INV-1040,Tally,2026-11-18,30.0,2026-12-18,18900.0,0.0,0.0,0.0,0.0,18900.0,-18,Not yet due,
+NEW,Wardha Kirana Stores,NGP-0090,Nagpur branch (not in Tally yet),2026-11-10,,2026-11-10,21000.0,0.0,0.0,0.0,0.0,21000.0,20,1-30 days overdue,"Buyer GSTIN '27AABFW1234K1Z' is 14 characters, not 15. Invalid. Customer not in customer master. "
