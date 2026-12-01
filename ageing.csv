@@ -2,7 +2,6 @@ Customer Code,Customer,Invoice No,Source,Date,Credit Days,Due Date,Invoice Amoun
 C10,Ganesh Wholesale,INV-1035,Tally,2026-11-09,30.0,2026-12-09,53760.0,0.0,0.0,0.0,0.0,53760.0,-9,Not yet due,
 C04,Godavari Agencies,INV-1018,Tally,2026-10-12,30.0,2026-11-11,84000.0,82320.0,0.0,0.0,0.0,1680.0,19,1-30 days overdue,
 C11,Kaveri Mart LLP,INV-1041,Tally,2026-11-20,45.0,2027-01-04,67200.0,0.0,0.0,0.0,0.0,67200.0,-35,Not yet due,
-C03,Metro FreshMart Retail Pvt Ltd,INV-0995,Tally,2026-08-12,60.0,2026-10-11,525000.0,420000.0,0.0,0.0,0.0,105000.0,50,31-60 days overdue,"CN-0042 (Rs 105,000) not approved, so not deducted. "
 C03,Metro FreshMart Retail Pvt Ltd,INV-1002,Tally,2026-08-28,60.0,2026-10-27,315000.0,0.0,0.0,0.0,0.0,315000.0,34,31-60 days overdue,
 C03,Metro FreshMart Retail Pvt Ltd,INV-1031,Tally,2026-11-02,60.0,2027-01-01,472500.0,0.0,0.0,0.0,0.0,472500.0,-32,Not yet due,
 C05,Nandi Foods Distribution,INV-1027,Tally,2026-10-22,45.0,2026-12-06,63000.0,0.0,0.0,0.0,0.0,63000.0,-6,Not yet due,Exact duplicate row in the sales register. Counted once. 

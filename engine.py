@@ -489,7 +489,8 @@ def payment_run(files, res, pay_date=date(2026, 12, 4)):
              "vendor_invoice": b["Vendor Invoice No"], "bill_date": b["Bill Date"].isoformat(),
              "terms_days": terms, "due_date": due.isoformat(), "msme": "Yes" if msme else "No",
              "bill_amount": b["Amount"], "discount": 0.0, "proposed_pay": 0.0, "action": "", "priority": 99,
-             "reason": "", "pay_from": "Northstar"}
+             "reason": "", "pay_from": "Northstar",
+             "pay_to_account": "As per vendor master"}
         key = (b["Vendor Code"], b["Vendor Invoice No"])
         po = b["PO No"].replace("PO ", "")
         inv_tail = re.sub(r"\D", "", b["Vendor Invoice No"])
@@ -502,15 +503,17 @@ def payment_run(files, res, pay_date=date(2026, 12, 4)):
         elif len(already) and (po in " ".join(already["Narration"]) or inv_tail in " ".join(already["Narration"]).replace(" ", "")):
             a = already.iloc[0]
             r.update(action="DO NOT PAY", reason=f"Already paid on {a['Date']} ({a['Ref']}, {a['Narration']}). Still showing as open in the bills file; close it.")
-        elif vend["Bank Details Changed On"]:
-            r.update(action="HOLD: verify bank details", priority=1,
-                     reason=f"Bank account changed on {vend['Bank Details Changed On']} via '{vend['Change Requested Via']}'. "
-                            f"The sender domain is misspelt (sharma-packagng.in vs sharmapackaging.in): likely invoice fraud. "
-                            f"Call the vendor on a known number before paying anything. MSME, so pay as soon as it is verified, to the confirmed account.")
-            r["proposed_pay"] = 0.0
         else:
             amt = b["Amount"]
             note = ""
+            if vend["Bank Details Changed On"]:
+                old_ac = re.search(r"ending (\d{4})", vend["Change Requested Via"])
+                old_ac = old_ac.group(1) if old_ac else "on file before the change"
+                r["pay_to_account"] = f"A/c ending {old_ac} (verified, before the change)"
+                note += (f"Bank details 'changed' on {vend['Bank Details Changed On']} by an email from {vend['Change Requested Via'].split('from ')[-1].split(' (')[0]}, "
+                         f"a misspelt copy of the vendor's real domain. That is the usual invoice-fraud pattern, so do NOT use the new account "
+                         f"(ending {vend['Bank A/c (last 4)']}). Pay to the old account ending {old_ac}, or to the new one only after calling the owner "
+                         f"back on a number already on file and confirming it. ")
             grn = re.search(r"(\d+) of (\d+)", b["GRN Note"])
             if grn:
                 got, ordered = int(grn.group(1)), int(grn.group(2))
