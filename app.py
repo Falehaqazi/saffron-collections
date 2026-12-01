@@ -65,10 +65,14 @@ c4.metric("Bank credits needing a person", f"{need.drop_duplicates(subset=['bank
 disputed = ageing[ageing["Notes"].str.contains("not approved")]["Open"].sum()
 unknown = ageing[ageing["Customer Code"] == "NEW"]["Open"].sum()
 direction = "lower" if ar < 1_540_000 else "higher"
-st.info(f"Your team's figure was about Rs 15.4 lakh. From the bank statements, customers owe **Rs {ar:,.0f}**, "
-        f"which is {direction}. Rs {unapplied:,.0f} of customer money is sitting unapplied (net Rs {ar - unapplied:,.0f} "
-        f"if it is applied). Rs {disputed:,.0f} is disputed (credit note not approved) and Rs {unknown:,.0f} is owed by "
-        "customers who are not in the customer master.")
+parts = [f"Your team's figure was about Rs 15.4 lakh. From the bank statements, customers owe **Rs {ar:,.0f}**, which is {direction}."]
+if unapplied:
+    parts.append(f"Rs {unapplied:,.0f} of customer money is sitting unapplied (net Rs {ar - unapplied:,.0f} if it is applied).")
+if disputed:
+    parts.append(f"Rs {disputed:,.0f} is disputed (credit note not approved).")
+if unknown:
+    parts.append(f"Rs {unknown:,.0f} is owed by customers who are not in the customer master.")
+st.info(" ".join(parts))
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs(["Every November bank credit", "Who owes what (ageing)",
                                          "Distributors to watch", "Friday payment run (proposal)", "Data problems found"])
